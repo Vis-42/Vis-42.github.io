@@ -21,14 +21,15 @@
     <p class="cw-term">{{ .term }}</p>
     <dl class="cw-list">
       {{ range $reports }}
-      {{ if hasPrefix .report $prefix }}
+      {{ if hasPrefix (or .report .slides) $prefix }}
       {{ $n = add $n 1 }}
       {{ $slug := .slug }}
       {{ $pdf := printf "/pdfs/experiments/%s.pdf" $slug }}
-      {{ $m := index $meta (printf "static%s" $pdf) | default dict }}
+      {{ $slidesPdf := printf "/pdfs/experiments/%s-slides.pdf" $slug }}
+      {{ $m := index $meta (printf "static%s" (cond (isset . "report") $pdf $slidesPdf)) | default dict }}
       <dt id="{{ $slug }}">
         <span class="cw-n">[{{ $n }}]</span>
-        <span class="cw-links">[<a href="{{ $pdf }}" target="_blank">pdf</a>{{ with .slides }}, <a href="/pdfs/experiments/{{ $slug }}-slides.pdf" target="_blank">slides</a>{{ end }}]</span>
+        <span class="cw-links">[{{ with .report }}<a href="{{ $pdf }}" target="_blank">pdf</a>{{ end }}{{ if and .report .slides }}, {{ end }}{{ with .slides }}<a href="{{ $slidesPdf }}" target="_blank">slides</a>{{ end }}]</span>
       </dt>
       <dd>
         <div class="cw-title">{{ or .title $m.title }}</div>

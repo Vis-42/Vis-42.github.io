@@ -9,12 +9,21 @@
 #
 # New report: add a [[reports]] entry (slug, report, summary; slides if any), run the
 # sync, commit, deploy. `title` is only needed when the PDF has no title of its own.
+# An entry may have slides and no report yet: leave out `report` and the folder match
+# uses the slides path instead.
 
 [[courses]]
 folder = "Sem5_exchange/phy474--advanced-lab-I"
 code = "PHY 474"
 kind = "Experimental work"
 name = "Advanced Laboratory I"
+term = "The University of Texas at Austin · Fall 2026"
+
+[[courses]]
+folder = "Sem5_exchange/phy375c--cosmology"
+code = "PHY 375C"
+kind = "Projects"
+name = "Cosmology / Astroparticle Physics"
 term = "The University of Texas at Austin · Fall 2026"
 
 [[courses]]
@@ -56,8 +65,9 @@ term = "National University of Singapore · AY2025/26, Semester 1"
 
 [[reports]]
 slug = "muon-lifetime"
-report = "Sem5_exchange/phy474--advanced-lab-I/muon-lifetime/muon-lifetime-report.pdf"
-summary = "Timed the decays of cosmic-ray muons stopped in lead glass. Two acquisitions that pass the shape and stability tests give τ = 2.19 ± 0.04 (stat.) ± 0.06 (syst.) µs, in agreement with the free-muon lifetime of 2.197 µs."
+report = "Sem5_exchange/phy474--advanced-lab-I/muon-lifetime/muon-lifetime-report-1.pdf"
+slides = "Sem5_exchange/phy474--advanced-lab-I/muon-lifetime/presentation/slides.pdf"
+summary = "Timed the decays of cosmic-ray muons stopped in lead glass. Two of four acquisitions pass a goodness-of-fit test and a check that the fitted lifetime holds as the fit starts later, giving τ = 2.19 ± 0.02 (stat.) ± 0.07 (syst.) µs, in agreement with the free-muon lifetime of 2.197 µs."
 
 [[reports]]
 slug = "mechanical-chaos"
@@ -65,12 +75,19 @@ report = "Sem5_exchange/phy474--advanced-lab-I/mechanical-chaos/mechanical-chaos
 slides = "Sem5_exchange/phy474--advanced-lab-I/mechanical-chaos/presentation/slides.pdf"
 summary = "A driven spring pendulum as a Duffing-like oscillator. In the longest driven recording the angular spread at a fixed motor phase fell by a factor of 4.6 (95% interval 4.0–5.2), a resolved transition towards repeatable motion; noise and motor-speed drift prevent a unique attribution to deterministic chaos."
 
+# ---------------------------------------------------------------- PHY 375C
+
+[[reports]]
+slug = "ligo-quantum-noise"
+slides = "Sem5_exchange/phy375c--cosmology/presentation/slides.pdf"
+summary = "A 15-minute talk on quantum noise in LIGO. Shot noise limits the detector at high frequency and radiation pressure at low frequency, and squeezed light rotated by a 300 m filter cavity lowers both, which bought LIGO 15–18% more range in 2023. More range means more binary neutron-star mergers, and each one with a host galaxy is a standard siren for measuring H₀."
+
 # ---------------------------------------------------------------- PC3193
 
 [[reports]]
 slug = "raman-spectroscopy"
 report = "Sem4/pc3193-ep2/raman/report/report.pdf"
-slides = "Sem4/pc3193-ep2/raman/raman_final.pdf"
+slides = "Sem4/pc3193-ep2/raman/slides/raman_final.pdf"
 summary = "Distinguished carbon allotropes by their D/G band ratios: HOPG shows no D band, the carbon rod D/G = 0.13 ± 0.02, nanotubes 1.24 ± 0.08. No diamond-like sample shows the diamond line, the graphene film is thicker than a monolayer, and the unknown wafer is silicon (520.9 ± 1.0 cm⁻¹)."
 
 [[reports]]

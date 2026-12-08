@@ -59,10 +59,14 @@ def plan():
         if slug in slugs:
             sys.exit(f"coursework.toml: slug {slug!r} is used twice")
         slugs.add(slug)
-        if not any(r["report"].startswith(f + "/") for f in folders):
-            sys.exit(f"coursework.toml: {r['report']} is in no listed course folder; "
+        if "report" not in r and "slides" not in r:
+            sys.exit(f"coursework.toml: {slug!r} has neither a report nor slides")
+        src = r.get("report") or r["slides"]
+        if not any(src.startswith(f + "/") for f in folders):
+            sys.exit(f"coursework.toml: {src} is in no listed course folder; "
                      "add a [[courses]] entry for it")
-        pairs.append((r["report"], PDFS / f"{slug}.pdf"))
+        if "report" in r:
+            pairs.append((r["report"], PDFS / f"{slug}.pdf"))
         if "slides" in r:
             pairs.append((r["slides"], PDFS / f"{slug}-slides.pdf"))
     return pairs

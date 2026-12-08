@@ -34,6 +34,11 @@
   "title": "Laue Diffraction and X-Ray Crystallography",
   "pages": 6
  },
+ "static/pdfs/experiments/ligo-quantum-noise-slides.pdf": {
+  "sha256": "8cbf588f802d12d056c2f91a5d4dea55f14716f8da593ff5651a841ec57080a8",
+  "title": "How quantum optics helps LIGO",
+  "pages": 27
+ },
  "static/pdfs/experiments/magnetic-moment-slides.pdf": {
   "sha256": "cd064f5769817f434406be2fc8bb6221c6b03abb051ae3d68ebf5ce51b026226",
   "title": "PowerPoint Presentation",
@@ -54,8 +59,13 @@
   "title": "Mechanical Chaos: A Spring Pendulum as a Duffing Oscillator",
   "pages": 7
  },
+ "static/pdfs/experiments/muon-lifetime-slides.pdf": {
+  "sha256": "42215591a3cf2be52ea87cc3a6a9e1cfe84c9dce030b84ed36e758c30980bd1d",
+  "title": "Muon Lifetime",
+  "pages": 19
+ },
  "static/pdfs/experiments/muon-lifetime.pdf": {
-  "sha256": "ed5965f9956cad2d177a823c7015d51a40ddba27f1cf568e14281caec1a15f98",
+  "sha256": "3c3a68e67fdda2169aaee8c72c71ca7c9716809aac9183fcbf33b033193a6a67",
   "title": "The Lifetime of Cosmic-Ray Muons Stopped in Lead Glass",
   "pages": 8
  },
